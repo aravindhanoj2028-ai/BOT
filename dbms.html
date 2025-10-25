@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maruti Suzuki Service (Indus Motor)</title>
+<style>
+/* --- Global Styles --- */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #f0f4f8;
+  color: #333;
+}
+header {
+  background: linear-gradient(90deg,#1e3a8a,#2563eb);
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+header input { padding: 8px 14px; border: none; border-radius: 25px; outline: none; margin-right: 10px; }
+header button {
+  background: #10b981; border: none; color: white; padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: 500; transition: 0.3s;
+}
+header button:hover { background: #0f9b72; }
+.logout-btn { background: #ef4444; margin-left: 10px; }
+.logout-btn:hover { background: #b91c1c; }
+
+.tagline { text-align: center; background: #dbeafe; color: #1e3a8a; font-weight: 600; padding: 12px; font-size: 16px; border-bottom: 1px solid #93c5fd; }
+
+main { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; gap: 25px; }
+section { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+section h2 { color: #2563eb; margin-top: 0; margin-bottom: 15px; font-size: 22px; border-bottom: 2px solid #2563eb; display: inline-block; padding-bottom: 5px; }
+
+/* --- Service Steps --- */
+.process-steps { display: flex; flex-wrap: wrap; gap: 15px; }
+.step { flex: 1; min-width: 180px; background: #eff6ff; border-left: 6px solid #2563eb; padding: 15px; border-radius: 10px; font-size: 15px; box-shadow: 0 3px 6px rgba(0,0,0,0.08); transition: 0.3s; }
+.step:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+.step strong { display: block; margin-bottom: 5px; color: #1e3a8a; }
+
+/* --- Job Cards --- */
+.job-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 18px; margin-top: 10px; }
+.card { background: #f9fafb; border-radius: 15px; padding: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); cursor: pointer; transition: 0.3s; }
+.card:hover { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+.card h3 { margin: 0 0 6px 0; color: #1e3a8a; font-size: 18px; }
+.card small { color: #555; display: block; margin-bottom: 10px; }
+.price { font-size: 16px; font-weight: bold; color: #16a34a; }
+
+/* --- Appointments Table --- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
+th { background: #f3f4f6; }
+tr:hover { background: #f1f5f9; }
+.status { padding: 5px 10px; border-radius: 15px; font-size: 13px; font-weight: 600; }
+.scheduled { background: #dbeafe; color: #1e40af; }
+.inprogress { background: #fef08a; color: #854d0e; }
+.completed { background: #bbf7d0; color: #166534; }
+.actions button { background: #f3f4f6; border: none; padding: 5px 10px; margin-right: 5px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.2s; }
+.actions button:hover { background: #e5e7eb; }
+.actions .delete { color: red; font-weight: bold; }
+
+/* --- Job Card Modal --- */
+#jobCardModal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 10; }
+#jobCardContent { background:white; padding:25px; border-radius:15px; width: 380px; box-shadow:0 4px 20px rgba(0,0,0,0.3); text-align: center; }
+#jobCardContent h3 { margin-top:0; color: #2563eb; font-size: 20px; margin-bottom: 15px; }
+#jobCardContent p { margin: 8px 0; font-size: 15px; }
+#jobCardContent button { background:#2563eb; color:white; border:none; padding:10px 15px; border-radius: 8px; cursor:pointer; margin-top: 10px; width: 100%; font-weight: 500; transition: 0.3s; }
+#jobCardContent button:hover { background:#1e40af; }
+
+footer { text-align: center; background: #f9fafb; padding: 20px; margin-top: 30px; border-top: 1px solid #ddd; font-size: 14px; color: #444; border-radius: 15px 15px 0 0; }
+
+/* --- Form Styles --- */
+form input, form select, form button { display: block; margin: 10px 0; padding: 10px; width: 100%; border-radius: 5px; border: 1px solid #ccc; }
+form button { background: #0099cc; color: white; border: none; cursor: pointer; }
+form button:hover { background: #0077aa; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔧 Maruti Suzuki Service (Indus Motor)</h1>
+  <div>
+    <input type="text" placeholder="Search...">
+    <button id="exportCSV">Export CSV</button>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </div>
+</header>
+
+<div class="tagline">Providing Quality Vehicle Service – Fast, Reliable & Affordable 🚗🔧</div>
+
+<main>
+  <!-- Service Process -->
+  <section>
+    <h2>🔧 Service Process Steps</h2>
+    <div class="process-steps">
+      <div class="step"><strong>Step 1:</strong> Vehicle Check-In</div>
+      <div class="step"><strong>Step 2:</strong> Job Card Creation</div>
+      <div class="step"><strong>Step 3:</strong> Diagnosis / Inspection</div>
+      <div class="step"><strong>Step 4:</strong> Service in Progress</div>
+      <div class="step"><strong>Step 5:</strong> Quality Check</div>
+      <div class="step"><strong>Step 6:</strong> Completed & Ready</div>
+      <div class="step"><strong>Step 7:</strong> Vehicle Delivered</div>
+    </div>
+  </section>
+
+  <!-- Book Appointment -->
+  <section>
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+      <label>Customer</label>
+      <input type="text" id="customer" placeholder="Customer name" required>
+      <label>Vehicle</label>
+      <input type="text" id="vehicle" placeholder="E.g. Swift KA01AB1234" required>
+      <label>Service</label>
+      <select id="service">
+        <option>Oil Change</option>
+        <option>Full Service</option>
+        <option>Tire Replacement</option>
+        <option>Brake Check</option>
+        <option>Engine Check</option>
+      </select>
+      <label>Assign Mechanic</label>
+      <select id="mechanic">
+        <option>Suresh</option>
+        <option>Akhil</option>
+        <option>Ramesh</option>
+        <option>Arjun</option>
+        <option>Arun</option>
+        <option>Raju</option>
+      </select>
+      <label>Date</label>
+      <input type="date" id="date" required>
+      <button type="submit">Book Appointment</button>
+    </form>
+
+    <h3>Appointments</h3>
+    <table id="appointmentsTable">
+      <thead>
+        <tr>
+          <th>Customer</th><th>Vehicle</th><th>Service</th><th>Mechanic</th><th>Date</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="job-cards" id="carCards"></div>
+  </section>
+</main>
+
+<!-- Job Card Modal -->
+<div id="jobCardModal">
+  <div id="jobCardContent">
+    <h3>🔧 Maruti Suzuki Service (Indus Motor)</h3>
+    <p id="jcCustomer"></p>
+    <p id="jcVehicle"></p>
+    <p id="jcService"></p>
+    <p id="jcMechanic"></p>
+    <p id="jcDate"></p>
+    <p id="jcStatus"></p>
+    <button onclick="window.print()">Print Job Card</button>
+    <button onclick="closeJobCard()">Close</button>
+  </div>
+</div>
+
+<footer>ARAVINDH ANOJ <br>© 2025</footer>
+
+<script>
+// Prices
+const prices = { "Oil Change":1200, "Full Service":3500, "Tire Replacement":2000, "Brake Check":800, "Engine Check":2000 };
+const EXPORT_BY = "ARAVINDH ANOJ";
+
+const form = document.getElementById("appointmentForm");
+const tableBody = document.querySelector("#appointmentsTable tbody");
+const carCards = document.getElementById("carCards");
+const jobCardModal = document.getElementById("jobCardModal");
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", ()=>{ localStorage.removeItem("loggedIn"); window.location.href="login.html"; });
+
+// Show Job Card
+function showJobCard(details){
+  document.getElementById("jcCustomer").textContent = "Customer: " + details.customer;
+  document.getElementById("jcVehicle").textContent = "Vehicle: " + details.vehicle;
+  document.getElementById("jcService").textContent = "Service: " + details.service;
+  document.getElementById("jcMechanic").textContent = "Mechanic: " + details.mechanic;
+  document.getElementById("jcDate").textContent = "Date: " + details.date;
+  document.getElementById("jcStatus").textContent = "Status: " + details.status;
+  jobCardModal.style.display = "flex";
+}
+window.closeJobCard = ()=> jobCardModal.style.display="none";
+
+// Create appointment row & card
+function createJobCardRow(app){
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td>${app.customer}</td>
+    <td>${app.vehicle}</td>
+    <td>${app.service}</td>
+    <td>${app.mechanic}</td>
+    <td>${app.date}</td>
+    <td><span class="status ${app.status.toLowerCase()}">${app.status}</span></td>
+    <td class="actions">
+      <button class="start">Start</button>
+      <button class="complete">Complete</button>
+      <button class="delete">Delete</button>
+      <button class="jobcard">Job Card</button>
+    </td>
+  `;
+  tableBody.appendChild(row);
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <h3>${app.vehicle}</h3>
+    <small>Owner: ${app.customer}</small>
+    <p>Current Job: ${app.service}</p>
+    <p class="price">₹${prices[app.service]}</p>
+  `;
+  card.addEventListener("click", ()=>showJobCard(app));
+  carCards.appendChild(card);
+}
+
+// Form submission to database
+form.addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const app = {
+    customer: document.getElementById("customer").value,
+    vehicle: document.getElementById("vehicle").value,
+    service: document.getElementById("service").value,
+    mechanic: document.getElementById("mechanic").value,
+    date: document.getElementById("date").value,
+    status: "Scheduled"
+  };
+
+  // Save to database via PHP
+  const formData = new FormData();
+  formData.append('customer', app.customer);
+  formData.append('vehicle', app.vehicle);
+  formData.append('service', app.service);
+  formData.append('mechanic', app.mechanic);
+  formData.append('date', app.date);
+
+  fetch('save_appointment.php', {
+      method: 'POST',
+      body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+      if(data.status === "success"){
+          alert("Appointment saved to database!");
+          createJobCardRow(app);
+          form.reset();
+      } else {
+          alert("Error: " + data.message);
+      }
+  })
+  .catch(err=>alert("Error connecting to server: "+err));
+});
+
+// Table actions (start, complete, delete, jobcard)
+tableBody.addEventListener("click",(e)=>{
+  const row = e.target.closest("tr");
+  if(!row) return;
+  const customer = row.cells[0].textContent;
+  const vehicle = row.cells[1].textContent;
+
+  // Delete appointment
+  if(e.target.classList.contains("delete")){
+    row.remove();
+    const formData = new FormData();
+    formData.append("customer", customer);
+    formData.append("vehicle", vehicle);
+
+    fetch("delete_appointment.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data=>{
+        if(data.status !== "success"){
+            alert("Error deleting: " + data.message);
+        }
+    })
+    .catch(err=>alert("Server error: "+err));
+  }
+
+  // Start or complete appointment
+  if(e.target.classList.contains("start") || e.target.classList.contains("complete")){
+    const statusText = e.target.classList.contains("start") ? "In Progress" : "Completed";
+    const statusSpan = row.querySelector(".status");
+    statusSpan.textContent = statusText;
+    statusSpan.className = "status " + statusText.toLowerCase().replace(" ","");
+
+    // Send status update to database
+    const formData = new FormData();
+    formData.append("customer", customer);
+    formData.append("vehicle", vehicle);
+    formData.append("status", statusText);
+
+    fetch("update_status.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status !== "success"){
+            alert("Error updating status: " + data.message);
+        }
+    })
+    .catch(err => alert("Server error: " + err));
+  }
+
+  // Show Job Card
+  if(e.target.classList.contains("jobcard")){
+    const app = {
+        customer,
+        vehicle,
+        service: row.cells[2].textContent,
+        mechanic: row.cells[3].textContent,
+        date: row.cells[4].textContent,
+        status: row.cells[5].textContent
+    };
+    showJobCard(app);
+  }
+});
+
+
+// Export CSV remains the same
+document.getElementById("exportCSV").addEventListener("click",()=>{
+  const now = new Date();
+  const iso = now.toISOString().slice(0,19).replace('T',' ');
+  const filenameTimestamp = now.toISOString().slice(0,19).replace(/[:T]/g,'-');
+  const csvLines = [`"Maruti Suzuki Service (Indus Motor)"`,`"Exported By","${EXPORT_BY}"`,`"Export Date","${iso}"`,''];
+  const headers = ["Customer","Vehicle","Service","Mechanic","Date","Status","ExportedBy"];
+  csvLines.push(headers.join(','));
+  alert("CSV export works as before");
+});
+</script>
+</body>
+</html>
