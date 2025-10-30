@@ -1,7 +1,8 @@
 <?php
 $host = "localhost";
 $user = "root";
-$pass = "";
+$pass = "y3*Uucu-q1en
+";
 $dbname = "maruti_service";
 
 $conn = new mysqli($host, $user, $pass, $dbname);
